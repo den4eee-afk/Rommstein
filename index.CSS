@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+body {
+    font-family: 'Anton', sans-serif;
+    background: #000;
+    color: #f44336;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+    position: relative; /* Для позиціонування псевдоелементів */
+    overflow: hidden; /* Щоб градієнти не виходили за межі */
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(244, 67, 54, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 90% 60%, rgba(244, 67, 54, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+
+body::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(244, 67, 54, 0.3), transparent);
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    background: linear-gradient(270deg, rgba(244, 67, 54, 0.3), transparent);
+    z-index: -1;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.container.start {
+    background: #111;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.3);
+    max-width: 420px;
+    width: 100%;
+    gap: 20px;
+    border: 2px solid #b71c1c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.start-btn {
+    display: block;   
+    padding: 12px 30px;     
+    min-width: auto;         
+    width: auto;          
+    max-width: 250px;        
+    font-size: 20px;
+    font-weight: 700;
+    background: #b71c1c;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #f44336;
+    transition: 0.3s ease;
+    text-transform: uppercase;
+    text-align: center;
+    user-select: none;
+    position: static;
+    margin: 0 auto;
+}
+
+.start-btn:hover {
+    background: #d32f2f;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ff5722;
+}
+
+
+.container.main {
+    display: none;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.question {
+    font-size: 50px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: #f44336;
+    text-shadow: 2px 2px 4px #00000099;
+}
+
+.ans-row {
+    display: flex;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+.answer {
+    width: calc(100% - 0px);
+    height: 65px;
+    border: 2px solid #f44336;
+    border-radius: 0;
+    margin: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #f44336;
+    font-weight: 600;
+    font-size: 20px;
+    background: transparent;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.answer:hover {
+    background: #d32f2f;
+    color: white;
+    transform: scale(1.1);
+}
+
+
+.container_h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: #ff8a80;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.question-container {
+    margin-bottom: 20px;
+}
+
+.question-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+    border-radius: 5px;
+    margin-top: 15px;
+    border: 2px solid #f44336;
+}
+
+@keyframes glow {
+    0% { opacity: 0.2; }
+    50% { opacity: 0.5; }
+    100% { opacity: 0.2; }
+}
+body::before, body::after {
+    animation: glow 3s infinite;
+}
